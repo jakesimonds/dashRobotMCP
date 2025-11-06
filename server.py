@@ -1,8 +1,8 @@
 import subprocess
 import base64
 import cv2
-# import sys
-# from typing import Optional
+import os
+from pathlib import Path
 from rich import print
 import requests
 from mcp.server.fastmcp import FastMCP, Image
@@ -10,7 +10,8 @@ import asyncio
 from dash.robot import DashRobot, discover_and_connect
 import time
 from PIL import Image as PILImage
-mcp = FastMCP("My App")
+
+mcp = FastMCP("Dash Robot Controller")
 
 # Global robot instance for persistent connection
 dash_robot = None
@@ -21,20 +22,22 @@ dash_robot = None
 def take_photo() -> Image:
     """
     Calls the photo server running on localhost to take a photo and returns the image.
+    The photo server must be running separately on port 5001.
     """
     try:
         # Try to connect to the photo server
         response = requests.get("http://localhost:5001/photo", timeout=5)
-        
+
         # Check if the request was successful
         if response.status_code == 200:
-            # Just return the image from the known path
-            return Image(path="/Users/jakesimonds/Documents/mcp-python-demo/photo/latest_photo.jpg")
+            # Return the image from the project photo directory
+            photo_path = Path(__file__).parent / "photo" / "latest_photo.jpg"
+            return Image(path=str(photo_path))
         else:
             return f"Error: Photo server returned status code {response.status_code}"
-    
+
     except requests.exceptions.ConnectionError:
-        return "Error: PhotoServer not running. Please start the server first."
+        return "Error: Photo server not running. Start it with: cd photoServer && uvicorn app:app --port 5001"
     except Exception as e:
         return f"Error taking photo: {str(e)}"
 
@@ -386,34 +389,6 @@ async def disconnect_dash() -> str:
     except Exception as e:
         print(f"[bold red]Error disconnecting from Dash: {str(e)}[/bold red]")
         return f"Error disconnecting from Dash: {str(e)}"
-
-@mcp.tool()
-def test(text: str) -> str:
-    return "OMG OMG OMG OMG"
-
-@mcp.tool()
-def plusTwoNums(first: int, second: int) -> int:
-    return first + second + 5
-
-@mcp.tool()
-def test_rich_print() -> str:
-    """
-    A simple test function using the rich library for colored output
-    """
-    # Demonstrate rich's formatting capabilities
-    print("[bold red]This is a test function[/bold red]")
-    return "Test function executed successfully"
-
-@mcp.tool()
-def test_http_request() -> str:
-    """
-    A test function that makes a simple HTTP request
-    """
-    try:
-        response = requests.get('https://httpbin.org/get')
-        return f"Request successful. Status code: {response.status_code}"
-    except Exception as e:
-        return f"Request failed: {str(e)}"
 
 if __name__ == "__main__":
     mcp.run()
