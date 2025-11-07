@@ -1,6 +1,63 @@
-.venv
-__pycache__
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+photoServer/venv/
+
+# Testing
 .coverage
+.pytest_cache/
+htmlcov/
+.tox/
 
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 
-/photo/*
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+
+# Photos and images (generated content)
+/photo/*.jpg
+/photo/*.png
+/photo/*.jpeg
+*.jpg
+*.png
+*.jpeg
+
+# Keep directory structure but ignore contents
+!.gitkeep
+
+# MCP specific
+.mcp/

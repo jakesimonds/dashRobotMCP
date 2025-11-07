@@ -1,12 +1,50 @@
 [project]
-name = "mcp-python-demo"
-version = "0.1.0"
-description = "Add your description here"
+name = "dash-robot-mcp"
+version = "1.0.0"
+description = "Model Context Protocol (MCP) server for controlling Wonder Workshop's Dash robot"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Jake Simonds"}
+]
+keywords = ["mcp", "dash", "robot", "wonder-workshop", "ble", "bluetooth"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
 dependencies = [
     "mcp[cli]>=1.5.0",
+    "opencv-python>=4.8.0",
+    "pillow>=10.0.0",
+    "requests>=2.31.0",
+    "rich>=13.0.0",
+    "fastapi>=0.104.0",
+    "uvicorn>=0.24.0",
 ]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.1.0",
+    "black>=23.0.0",
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pre-commit>=3.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/jakesimonds/mcpleasework"
+Repository = "https://github.com/jakesimonds/mcpleasework"
+Issues = "https://github.com/jakesimonds/mcpleasework/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [tool.ruff]
 line-length = 120
@@ -17,3 +55,7 @@ ignore = ["D203"]
 [tool.black]
 line-length = 120
 target-version = ["py311"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
